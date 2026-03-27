@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>First Aid Guide</title>
+
+<style>
+body {
+    font-family: Arial;
+    padding: 20px;
+    background: #f9f9f9;
+}
+
+h1 {
+    text-align: center;
+}
+
+details {
+    margin-bottom: 12px;
+    background: white;
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+summary {
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #2c3e50;
+    color: white;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🧰 Offline First Aid Guide</h1>
+
+<details>
+<summary>🔥 Burns</summary>
+<p>Cool under running water for 10–15 minutes. Do not apply ice directly. Cover with sterile cloth.</p>
+</details>
+
+<details>
+<summary>🩸 Cuts & Bleeding</summary>
+<p>Apply firm pressure using a clean cloth. Elevate the injured area if possible.</p>
+</details>
+
+<details>
+<summary>🦴 Fracture</summary>
+<p>Immobilize the injured part. Avoid movement and seek medical help.</p>
+</details>
+
+<details>
+<summary>😷 Choking</summary>
+<p>Encourage coughing. If severe, give back blows or perform abdominal thrusts.</p>
+</details>
+
+<details>
+<summary>🌡 Heat Stroke</summary>
+<p>Move to a cool place, remove excess clothing, and hydrate. Use cool compress.</p>
+</details>
+
+<details>
+<summary>⚡ Electric Shock</summary>
+<p>Turn off power source before touching the person. Seek medical help immediately.</p>
+</details>
+
+<details>
+<summary>🐍 Snake Bite</summary>
+<p>Keep victim calm. Immobilize area. Do NOT suck venom. Get medical help urgently.</p>
+</details>
+
+<details>
+<summary>🦟 Insect Bite</summary>
+<p>Clean the area. Apply cold compress. Watch for allergic reaction.</p>
+</details>
+
+<details>
+<summary>🤕 Sprain</summary>
+<p>Follow R.I.C.E method: Rest, Ice, Compression, Elevation.</p>
+</details>
+
+<details>
+<summary>💧 Dehydration</summary>
+<p>Drink water or ORS slowly. Avoid caffeine.</p>
+</details>
+
+<details>
+<summary>🤮 Vomiting</summary>
+<p>Stay hydrated with small sips of water. Avoid solid food temporarily.</p>
+</details>
+
+<details>
+<summary>😵 Dizziness</summary>
+<p>Sit or lie down immediately. Avoid sudden movements.</p>
+</details>
+
+<details>
+<summary>🫁 Breathing Difficulty</summary>
+<p>Help the person sit upright. Loosen tight clothing. Seek immediate help.</p>
+</details>
+
+<details>
+<summary>❤️ Chest Pain</summary>
+<p>This is critical. Call emergency services immediately. Keep person calm.</p>
+</details>
+
+<details>
+<summary>🤧 Allergic Reaction</summary>
+<p>Avoid trigger. Use antihistamine if available. Seek help if swelling or breathing issues occur.</p>
+</details>
+
+<details>
+<summary>🦠 Infection</summary>
+<p>Clean wound with antiseptic. Keep area covered and monitor for swelling.</p>
+</details>
+
+<button onclick="speak()">🔊 Read All</button>
+
+<script>
+function speak(){
+ let msg = new SpeechSynthesisUtterance(document.body.innerText);
+ speechSynthesis.speak(msg);
+}
+</script>
+
+</body>
+</html>

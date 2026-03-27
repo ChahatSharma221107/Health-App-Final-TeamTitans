@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Travel Health Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="emergency-banner">
+    🚨 Emergency? Tap CALL immediately
+</div>
+
+<div class="container">
+
+<h1>🩺 Smart Travel Health Assistant</h1>
+<p>Your emergency health companion — anytime, anywhere</p>
+
+<div class="card">
+    <h2>Create Health QR</h2>
+    <form id="healthForm">
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="number" id="age" placeholder="Age"><br>
+        <input type="text" id="gender" placeholder="Gender"><br>
+        <input type="text" id="conditions" placeholder="Medical Conditions"><br>
+        <input type="text" id="medications" placeholder="Medications"><br>
+        <input type="text" id="contactName" placeholder="Emergency Contact Name"><br>
+        <input type="text" id="organ" placeholder="Organ Donor (Yes/No)"><br> 
+        <input type="text" id="blood" placeholder="Blood Group" required>
+        <input type="text" id="allergies" placeholder="Allergies">
+        <input type="text" id="contact" placeholder="Emergency Contact" required>
+        <button type="submit">Generate QR</button>
+    </form>
+    <div id="qrcode"></div>
+</div>
+
+
+
+<div class="card">
+    <h2>🩺 Symptom Checker</h2>
+
+    <select id="symptom">
+        <option value="">Select Symptom</option>
+        <option value="fever">Fever</option>
+        <option value="headache">Headache</option>
+        <option value="stomach">Stomach Pain</option>
+        <option value="injury">Injury</option>
+        <option value="cough">Cough</option>
+        <option value="vomiting">Vomiting</option>
+        <option value="dizziness">Dizziness</option>
+        <option value="breathing">Breathing Difficulty</option>
+        <option value="chest">Chest Pain</option>
+        <option value="allergy">Allergic Reaction</option>
+        <option value="diarrhea">Diarrhea</option>
+        <option value="dehydration">Dehydration</option>
+        <option value="sprain">Sprain</option>
+        <option value="eye">Eye Irritation</option>
+        <option value="infection">Wound Infection</option>
+    </select>
+
+    <button onclick="checkSymptom()">Check</button>
+    <p id="result"></p>
+
+    <!-- QUICK ACTION BUTTONS -->
+    <button onclick="goFirstAid()">🧰 First Aid</button>
+    <button onclick="findHospitals()">🏥 Nearby Help</button>
+    <button onclick="readResult()">🔊 Read Advice</button>
+</div>
+
+<div class="features">
+    <button onclick="callEmergency()">📞 Call Emergency</button>
+    <button onclick="sendSOS()">🚨 SOS Alert</button>
+</div>
+
+<p class="footer">Guidelines based on basic first aid standards</p>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

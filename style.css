@@ -1,0 +1,60 @@
+body {
+    font-family: Arial;
+    margin: 0;
+    background: linear-gradient(135deg,#3498db,#2ecc71);
+}
+
+.container {
+    text-align: center;
+    color: white;
+}
+
+.card {
+    background: white;
+    color: black;
+    margin: 20px auto;
+    padding: 20px;
+    width: 300px;
+    border-radius: 10px;
+}
+
+input, select {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+    width: 90%;
+}
+
+button {
+    padding: 10px;
+    margin: 5px;
+    border: none;
+    border-radius: 6px;
+    background: #2c3e50;
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.05);
+    transition: 0.2s;
+}
+
+#result {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    color: black;
+    font-weight: bold;
+}
+
+.emergency-banner {
+    background: red;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.footer {
+    font-size: 12px;
+}

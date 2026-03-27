@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health ID Card</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #3a7bd5, #00d2ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            width: 320px;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .header h2 {
+            margin: 0;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 12px;
+            color: gray;
+            margin-bottom: 15px;
+        }
+
+        .section {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f5f5f5;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        .critical {
+            background: #ffe5e5;
+            border-left: 5px solid red;
+        }
+
+        .safe {
+            background: #e5ffe5;
+            border-left: 5px solid green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    
+    <div class="header">
+        <h2>🩺 Health ID</h2>
+        <p>Emergency Profile</p>
+    </div>
+
+    <!-- 👇 YOUR EXTRA LINE ADDED HERE -->
+    <p class="note">
+        Scan in emergency situations only
+    </p>
+
+    <div id="profile"></div>
+
+</div>
+
+<script>
+let params = new URLSearchParams(window.location.search);
+let raw = params.get("data");
+
+// Safety check
+if (!raw) {
+    document.getElementById("profile").innerHTML = "No data found";
+} else {
+
+    let decoded = decodeURIComponent(raw);
+    let lines = decoded.split("\n");
+    let html = "";
+
+    lines.forEach(line => {
+        if (line.trim() !== "") {
+            let parts = line.split(":");
+            let key = parts[0];
+            let value = parts.slice(1).join(":");
+
+            let className = "section";
+
+            // Highlight critical fields
+            if (key.toLowerCase().includes("blood") || key.toLowerCase().includes("allergies")) {
+                className += " critical";
+            }
+            else if (key.toLowerCase().includes("organ")) {
+                className += " safe";
+            }
+
+            html += `
+                <div class="${className}">
+                    <span class="label">${key}:</span> ${value}
+                </div>
+            `;
+        }
+    });
+
+    document.getElementById("profile").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
